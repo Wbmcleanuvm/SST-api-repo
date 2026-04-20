@@ -30,22 +30,6 @@ void data_callback(ma_device* pDevice, void* pOutput, const void* pInput,
     ma_encoder_write_pcm_frames(&g_encoder, samples, frameCount, &framesWritten);
     // ─────────────────────────────────────────────────────────────────────────
 
-    // ── Live VU meter ─────────────────────────────────────────────────────────
-    float sum = 0.0f;
-    for (ma_uint32 i = 0; i < frameCount * CHANNELS; ++i)
-        sum += samples[i] * samples[i];
-
-    float rms = std::sqrt(sum / static_cast<float>(frameCount * CHANNELS));
-    int   bar = static_cast<int>(rms * 200.0f);
-    if (bar > 50) bar = 50;
-
-    char meter[52] = {};
-    std::memset(meter, '=', static_cast<size_t>(bar));
-    meter[bar] = '\0';
-
-    std::printf("\r[%-50s] %.4f  ", meter, rms);
-    std::fflush(stdout);
-    // ─────────────────────────────────────────────────────────────────────────
 }
 
 // Ctrl-C handler so we can shut down cleanly.
