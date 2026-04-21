@@ -1,12 +1,21 @@
 import subprocess
 from chat import promptChat
 from text_to_speech import textToSpeech
-
+from subprocess import Popen, PIPE, check_output
 '''
 dependencies:
 pip: vosk, openai, elevenlabs,python-dotenv
 bash: winget install ffpmeg
 '''
+def runAudio():
+    process = Popen('output/audioReader.exe', shell=True, stdout=PIPE, stderr=PIPE)
+    stdout, stderr = process.communicate()
+
+    if process.returncode != 0: # check for no errors
+        print(f"There is an error in C++, Exit Code:  {stderr.decode()}")
+    
+    
+
 
 def main():
 
